@@ -1,9 +1,11 @@
 # Oasys LS-DYNA Scripting Skill
 
-This repository contains Copilot skills for generating and debugging scripts for Oasys LS-DYNA tools, including PRIMER, D3PLOT, T/HIS and REPORTER. The skills support script generation using the Oasys Python and Javascript APIs. They provide copilot with tool specific API documentation, references, and examples to help generate scripts that can be run in the relevant Oasys tool.
+This repository contains Copilot skills for generating and debugging scripts for Oasys LS-DYNA tools, including PRIMER, D3PLOT, T/HIS and REPORTER. The skills support script generation using the Oasys Python and Javascript APIs. They provide copilot with tool-specific API documentation, references, and examples to help generate scripts that can be run in the relevant Oasys tool.
 
-Install the repository once as personal Copilot skills and use it from any project workspace opened in VS Code. You do not need to work inside this repository when generating scripts. To use the skills, simply describe what you want to automate in Github copilot chat, specifying the tool and scripting language (python or javascript). Copilot will discover the relevant skill to generate scripts using the right APII's and generate a script file in the current workspace.
-The generated script can then be executed using PRIMER's Javascript tool or by establishing a python grpc connection, to run python script files.
+Install the repository once as personal Copilot skills and use it from any project workspace opened in VS Code. You do not need to work inside this repository when generating scripts. 
+
+To use the skills, simply describe what you want in Github copilot chat, specifying the tool and scripting language (python or javascript). Copilot will identify the relevant skill, use the appropriate API references and generate a script file in your current workspace.
+The javascripts can then be run using the javascript tool, while python scripts can be executed by establishing a python gRPC connection.
 
 Example prompt: 
 ```text
