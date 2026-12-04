@@ -1,9 +1,14 @@
 # Oasys LS-DYNA Scripting Skill
 
-This repository contains Copilot skills for generating and debugging scripts for Oasys LS-DYNA tools.
+This repository contains Copilot skills for generating and debugging scripts for Oasys LS-DYNA tools, including PRIMER, D3PLOT, T/HIS and REPORTER. The skills support script generation using the Oasys Python and Javascript APIs. They provide copilot with tool specific API documentation, references, and examples to help generate scripts for performing certain actions in these tools.
 
-Install the repository once as personal Copilot skills and use it from any project workspace opened in VS Code. You do not need to work inside this repository when generating scripts.
+Install the repository once as personal Copilot skills and use it from any project workspace opened in VS Code. You do not need to work inside this repository when generating scripts. To use the skills, simply describe what you want to automate in Github copilot chat, specifying the tool and scripting language (python or javascript). Copilot will discover the relevant skill to generate scripts using the right APII's and generate a script file in the current workspace.
+The generated script can then be executed using PRIMER's Javascript tool or by establishing a python grpc connection, to run python script files.
 
+Example prompt: 
+```text
+Write a PRIMER JS script that will colour my vehicle based on the density of all the parts in the model. Parts with similar densities should have the same colour. For example, all aluminiums should have light grey, and all steel should have dark grey colour. Using this logic, colour all parts of the model appropriately based on the type of material they might be
+```
 ## Installation
 
 ### 1. Clone the repository
@@ -89,9 +94,8 @@ The JavaScript API references are separated by tool. D3PLOT, T/HIS, and REPORTER
 
 1. Open your project in VS Code.
 2. Open GitHub Copilot Chat and select **Agent** mode.
-3. Describe the script you need, including the Oasys application and scripting language.
+3. Describe the script you need, including the Oasys tool and scripting language.
 4. Review the generated script before running it.
-5. Save generated scripts in your project workspace, not in the skills repository.
 
 Example requests:
 
