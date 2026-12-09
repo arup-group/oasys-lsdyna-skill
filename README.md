@@ -161,7 +161,10 @@ Run the version update script to apply the migration:
 This writes the report `reports/version-23-0-to-24-0.md`. It should show:
 
 - **Mode**: `Applied`.
-- **Applied path renames**: the folder rename `shared/Storage/py_api-23-0` to `shared/Storage/py_api-24-0`.
+- **Applied path renames**: the versioned folder renames:
+  - `shared/Storage/py_api-23-0` to `shared/Storage/py_api-24-0`
+  - `d3plot/Storage/d3plot-23-0` to `d3plot/Storage/d3plot-24-0`
+  - `this/Storage/this-23-0` to `this/Storage/this-24-0`
 - **Applied content updates**: each file that was rewritten and its replacement count.
 - **Broken local references**: `None.`
 - **Remaining old path references**: `None.`
