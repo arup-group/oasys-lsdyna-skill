@@ -26,18 +26,29 @@ Do not move or delete the cloned repository after installation because the perso
 Run the following in PowerShell, replacing the placeholder with the cloned repository path:
 
 ```powershell
- $repository = <path_to_cloned_repo>; $skillsPath = "$env:USERPROFILE\.copilot\skills\oasys-lsdyna-skill"; New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.copilot" | Out-Null; New-Item -ItemType Junction -Path $skillsPath -Target $repository
+$repo=<path_to_cloned_repo>; $skills="$env:USERPROFILE\.copilot\skills"; New-Item -ItemType Directory -Force -Path $skills | Out-Null; foreach($name in @("oasys-lsdyna-skill","primer","d3plot","this","reporter")) { $target=if($name -eq "oasys-lsdyna-skill"){$repo}else{"$repo\$name"}; New-Item -ItemType Junction -Path "$skills\$name" -Target $target }
 ```
 
-This creates the default personal skills directory at `C:\Users\<username>\.copilot\skills`. Copilot can then discover these skills from any workspace.
+This creates directory junctions in the default personal Copilot skills directory:
+C:\Users\<username>\.copilot\skills
+
+Each junction points to the corresponding skill folder in the cloned repository, allowing GitHub Copilot to discover the skills individually from any workspace.
 
 ### 3. Verify the installation
 
 ```powershell
-Get-ChildItem "$env:USERPROFILE\.copilot\skills\oasys-lsdyna-skill" -Filter SKILL.md -Recurse
+Get-ChildItem "$env:USERPROFILE\.copilot\skills" -Directory | Where-Object { $_.Name -in @("oasys-lsdyna-skill","primer","d3plot","this","reporter") } | Select-Object Name, LinkType, Target
 ```
 
-The output should include the root `SKILL.md` and the `SKILL.md` files under `primer`, `d3plot`, `this`, `reporter`, and `shared`. The skills is now ready to be used.
+The output should list the following five skills, with LinkType showing Junction:
+oasys-lsdyna-skill, primer, d3plot, this, reporter
+
+```powershell
+@("oasys-lsdyna-skill","primer","d3plot","this","reporter") | ForEach-Object { [PSCustomObject]@{ Skill = $_; SKILL_MD_Found = Test-Path "$env:USERPROFILE\.copilot\skills\$_\SKILL.md" } }
+```
+All five skills should return True under SKILL_MD_Found.
+
+The skills is now ready to be used.
 
 ### 4. Restart VS Code
 
