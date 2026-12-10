@@ -39,7 +39,6 @@ Each junction points to the corresponding skill folder in the cloned repository,
 ```powershell
 Get-ChildItem "$env:USERPROFILE\.copilot\skills" -Directory | Where-Object { $_.Name -in @("oasys-lsdyna-skill","primer","d3plot","this","reporter") } | Select-Object Name, LinkType, Target
 ```
-
 The output should list the following five skills, with LinkType showing Junction:
 oasys-lsdyna-skill, primer, d3plot, this, reporter
 
